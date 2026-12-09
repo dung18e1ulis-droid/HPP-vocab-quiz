@@ -10,10 +10,31 @@
   --ok-bg: #e2f1e8;
   --bad: #b3362b;
   --bad-bg: #f8e3e0;
+  --ink-2: #2c3a46;
+  --field: #ffffff;
+  --mark-bg: linear-gradient(transparent 45%, var(--hivis) 45%, var(--hivis) 92%, transparent 92%);
+  --mark-ink: inherit;
+  color-scheme: light dark;
   --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
   --body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --ipa: "Noto Sans", "Segoe UI", "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
 }
+
+/* Dark theme: same staff-and-concrete idea at night */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --concrete: #14191e; --paper: #1d242b; --ink: #e6e9ec; --ink-2: #c5ced6; --steel: #96a3ae; --rule: #38424c;
+    --staff-red: #e0574a; --ok: #5cc28c; --ok-bg: rgba(92, 194, 140, 0.14); --bad: #ef6b5f; --bad-bg: rgba(239, 107, 95, 0.14);
+    --field: #12171c; --mark-bg: rgba(246, 196, 69, 0.22); --mark-ink: #ffd866;
+  }
+}
+:root[data-theme="dark"] {
+  --concrete: #14191e; --paper: #1d242b; --ink: #e6e9ec; --ink-2: #c5ced6; --steel: #96a3ae; --rule: #38424c;
+  --staff-red: #e0574a; --ok: #5cc28c; --ok-bg: rgba(92, 194, 140, 0.14); --bad: #ef6b5f; --bad-bg: rgba(239, 107, 95, 0.14);
+  --field: #12171c; --mark-bg: rgba(246, 196, 69, 0.22); --mark-ink: #ffd866;
+  color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -61,7 +82,7 @@ button { cursor: pointer; }
 .seg button + button { border-left: 1.5px solid var(--ink); }
 .seg button[aria-checked="true"] { background: var(--ink); color: var(--paper); }
 .len { display: inline-flex; align-items: center; gap: 8px; color: var(--steel); font-size: 0.9rem; }
-.len select { border: 1.5px solid var(--rule); border-radius: 4px; background: var(--paper); padding: 5px 8px; }
+.len select { border: 1.5px solid var(--rule); border-radius: 4px; background: var(--field); padding: 5px 8px; }
 
 /* Survey-staff progress: black for correct, red for missed */
 .staff-wrap { margin-bottom: 14px; }
@@ -101,7 +122,7 @@ button { cursor: pointer; }
   font-size: 1.02rem; line-height: 1.6;
 }
 .ctx:empty { display: none; }
-mark { background: linear-gradient(transparent 45%, var(--hivis) 45%, var(--hivis) 92%, transparent 92%); color: inherit; padding: 0 1px; }
+mark { background: var(--mark-bg); color: var(--mark-ink); padding: 0 2px; border-radius: 2px; }
 
 .speak {
   border: 1.5px solid var(--rule); background: transparent; border-radius: 50%;
@@ -130,9 +151,9 @@ mark { background: linear-gradient(transparent 45%, var(--hivis) 45%, var(--hivi
 .opt .t small { display: block; font: 400 0.85rem/1.3 var(--ipa); color: var(--steel); margin-top: 2px; }
 .opt:disabled { cursor: default; }
 .opt.right { border-color: var(--ok); background: var(--ok-bg); }
-.opt.right .key { color: var(--ok); background: var(--ok); border-color: var(--ok); color: #fff; }
+.opt.right .key { background: var(--ok); border-color: var(--ok); color: var(--paper); }
 .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
-.opt.wrong .key { background: var(--bad); border-color: var(--bad); color: #fff; }
+.opt.wrong .key { background: var(--bad); border-color: var(--bad); color: var(--paper); }
 .opt.dim { opacity: 0.55; }
 
 .feedback { margin-top: 20px; border-top: 1.5px dashed var(--rule); padding-top: 16px; }
@@ -144,7 +165,7 @@ mark { background: linear-gradient(transparent 45%, var(--hivis) 45%, var(--hivi
 .pair-en strong { font-size: 1.1rem; }
 .pair-en .ipa { display: inline; margin: 0 0 0 6px; }
 .pair-vi { font-size: 1.05rem; margin-top: 2px !important; }
-.ex { margin: 10px 0 0; color: #2c3a46; line-height: 1.55; }
+.ex { margin: 10px 0 0; color: var(--ink-2); line-height: 1.55; }
 .ex::before { content: attr(data-lang); display: inline-block; min-width: 26px; font: 600 0.8rem/1 var(--display); color: var(--steel); margin-right: 6px; }
 .next {
   margin-top: 18px;
@@ -152,7 +173,7 @@ mark { background: linear-gradient(transparent 45%, var(--hivis) 45%, var(--hivi
   border: 1.5px solid var(--ink); border-radius: 4px;
   padding: 11px 20px; font-weight: 600;
 }
-.next:hover { background: #2a3a49; }
+.next:hover { opacity: 0.88; }
 .next:disabled { opacity: 0.4; cursor: not-allowed; }
 .hint { margin: 10px 0 0; color: var(--steel); font-size: 0.8rem; }
 @media (hover: none) { .hint { display: none; } }
@@ -188,7 +209,7 @@ mark { background: linear-gradient(transparent 45%, var(--hivis) 45%, var(--hivi
 .file span { display: block; font-weight: 600; margin-bottom: 6px; }
 .file small { display: block; color: var(--steel); margin-top: 6px; }
 .paste-label { display: block; font-weight: 600; margin: 4px 0 6px; }
-textarea { width: 100%; border: 1.5px solid var(--rule); border-radius: 6px; padding: 10px; background: #fff; font-size: 0.85rem; resize: vertical; }
+textarea { width: 100%; border: 1.5px solid var(--rule); border-radius: 6px; padding: 10px; background: var(--field); font-size: 0.85rem; resize: vertical; }
 textarea:focus { border-color: var(--ink); }
 .preview { margin-top: 12px; padding: 12px; background: var(--concrete); border-radius: 6px; font-size: 0.9rem; }
 .preview ul { margin: 6px 0 0; padding-left: 18px; }
@@ -197,8 +218,8 @@ textarea:focus { border-color: var(--ink); }
 .sheet-actions .next { margin-top: 0; }
 
 .list-tools { display: flex; gap: 8px; }
-.list-tools input { flex: 1; border: 1.5px solid var(--rule); border-radius: 4px; padding: 8px 10px; background: #fff; min-width: 0; }
-.list-tools select { border: 1.5px solid var(--rule); border-radius: 4px; padding: 8px; background: #fff; }
+.list-tools input { flex: 1; border: 1.5px solid var(--rule); border-radius: 4px; padding: 8px 10px; background: var(--field); min-width: 0; }
+.list-tools select { border: 1.5px solid var(--rule); border-radius: 4px; padding: 8px; background: var(--field); }
 .list-count { color: var(--steel); font-size: 0.85rem; margin: 10px 0 4px !important; }
 .wlist { list-style: none; margin: 0; padding: 0; max-height: 52vh; overflow-y: auto; border-top: 1px solid var(--rule); }
 .wlist li { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; padding: 8px 2px; border-bottom: 1px solid var(--rule); align-items: start; font-size: 0.92rem; }
