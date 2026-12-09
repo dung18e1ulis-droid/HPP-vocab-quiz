@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Từ vựng kỹ thuật – English ⇄ Tiếng Việt</title>
+<meta name="claude:search" content="A multiple-choice quiz for English and Vietnamese technical vocabulary in construction, hydropower and geology. Each question offers three answers, shows the IPA pronunciation and an example sentence with the word highlighted. Learners can switch direction, review missed words and import their own word lists. Similar to a flashcard or vocabulary trainer app.">
+<meta name="description" content="Technical vocabulary quiz: English ⇄ Vietnamese with IPA and example sentences.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Sans:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <h1>Từ vựng kỹ thuật</h1>
+      <p class="sub">English ⇄ Tiếng Việt <span id="wordCount"></span></p>
+    </div>
+    <nav class="tools">
+      <button class="tool" id="btnImport" type="button">Import words</button>
+      <button class="tool" id="btnWords" type="button">Word list</button>
+    </nav>
+  </header>
+
+  <section class="controls" aria-label="Quiz settings">
+    <div class="seg" role="radiogroup" aria-label="Direction">
+      <button type="button" role="radio" data-mode="en-vi">EN → VI</button>
+      <button type="button" role="radio" data-mode="vi-en">VI → EN</button>
+      <button type="button" role="radio" data-mode="mixed">Mixed</button>
+    </div>
+    <label class="len">Round
+      <select id="roundLen">
+        <option value="10">10</option>
+        <option value="20">20</option>
+        <option value="50">50</option>
+      </select>
+    </label>
+  </section>
+
+  <div class="staff-wrap">
+    <div class="staff" id="staff" aria-hidden="true"></div>
+    <div class="staff-meta"><span id="qNum"></span><span id="score"></span></div>
+  </div>
+
+  <main id="quiz" class="quiz">
+    <div class="prompt">
+      <p class="dir" id="dirLabel"></p>
+      <div class="word-row">
+        <h2 class="word" id="promptWord"></h2>
+        <button class="speak" id="speakPrompt" type="button" aria-label="Play pronunciation" hidden>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <p class="ipa" id="promptIpa"></p>
+      <p class="ctx" id="promptCtx"></p>
+    </div>
+
+    <div class="options" id="options"></div>
+
+    <div class="feedback" id="feedback" hidden>
+      <p class="verdict" id="verdict"></p>
+      <div class="pair">
+        <p class="pair-en"><strong id="fbEn"></strong> <span class="ipa" id="fbIpa"></span>
+          <button class="speak small" id="speakAnswer" type="button" aria-label="Play pronunciation">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </p>
+        <p class="pair-vi" id="fbVi"></p>
+      </div>
+      <p class="ex" id="fbExEn"></p>
+      <p class="ex" id="fbExVi"></p>
+      <button class="next" id="btnNext" type="button">Next question</button>
+      <p class="hint">Keys: 1 2 3 to answer, Enter for next</p>
+    </div>
+  </main>
+
+  <section id="summary" class="summary" hidden>
+    <h2 id="sumTitle"></h2>
+    <p id="sumText"></p>
+    <ul id="sumList" class="sum-list"></ul>
+    <div class="sum-actions">
+      <button class="next" id="btnNewRound" type="button">Start new round</button>
+      <button class="tool" id="btnRetry" type="button">Practise the missed words</button>
+    </div>
+  </section>
+</div>
+
+<!-- Import dialog -->
+<dialog id="dlgImport" class="sheet">
+  <form method="dialog" class="sheet-head">
+    <h2>Import words</h2>
+    <button class="x" aria-label="Close">✕</button>
+  </form>
+  <div class="sheet-body">
+    <p>Use these columns, in this order. Only the first three are needed; the examples are the context sentences.</p>
+    <table class="cols">
+      <thead><tr><th>English</th><th>IPA</th><th>Vietnamese</th><th>English example</th><th>Vietnamese example</th></tr></thead>
+      <tbody><tr><td>Penstock</td><td>/ˈpɛnstɒk/</td><td>Đường ống áp lực</td><td>The {penstock} carries water to the turbines.</td><td>{Đường ống áp lực} dẫn nước đến tua bin.</td></tr></tbody>
+    </table>
+    <p class="note">A header row is optional. Put the word inside {curly braces} in an example to highlight it; without braces the app finds it automatically. Words that already exist are updated.</p>
+
+    <label class="file">
+      <span>Choose a file</span>
+      <input type="file" id="fileInput" accept=".docx,.csv,.tsv,.txt,.json">
+      <small>Word (.docx table), Excel saved as .csv, .tsv, .txt or .json</small>
+    </label>
+
+    <label class="paste-label" for="pasteBox">Or paste rows copied from Word, Excel or Google Sheets</label>
+    <textarea id="pasteBox" rows="6" placeholder="Penstock	/ˈpɛnstɒk/	Đường ống áp lực	The {penstock} carries water to the turbines.	{Đường ống áp lực} dẫn nước đến tua bin."></textarea>
+
+    <div class="preview" id="importPreview" hidden></div>
+    <div class="sheet-actions">
+      <button type="button" class="tool" id="btnTemplate">Download template (.csv)</button>
+      <button type="button" class="next" id="btnDoImport" disabled>Add words</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Word list dialog -->
+<dialog id="dlgWords" class="sheet wide">
+  <form method="dialog" class="sheet-head">
+    <h2>Word list</h2>
+    <button class="x" aria-label="Close">✕</button>
+  </form>
+  <div class="sheet-body">
+    <div class="list-tools">
+      <input type="search" id="search" placeholder="Search English or Vietnamese" aria-label="Search words">
+      <select id="filter" aria-label="Filter">
+        <option value="all">All words</option>
+        <option value="custom">Imported only</option>
+        <option value="missed">Missed before</option>
+      </select>
+    </div>
+    <p class="list-count" id="listCount"></p>
+    <ul class="wlist" id="wlist"></ul>
+    <div class="sheet-actions">
+      <button type="button" class="tool" id="btnExportCsv">Export all (.csv)</button>
+      <button type="button" class="tool" id="btnExportJs">Export words.js for GitHub</button>
+      <button type="button" class="tool danger" id="btnClearCustom">Remove imported words</button>
+      <button type="button" class="tool danger" id="btnResetStats">Reset progress</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
